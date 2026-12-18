@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "getsign-connect",
   "description": "Send documents for e-signature from Google Sheets, monday.com, HubSpot, Notion or Microsoft 365 Excel. Connect the app that lists your signers, add a PDF or Word document, confirm once, and GetSign sends it and writes the signing status and the signed PDF back.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "GetSign",
     "url": "https://getsign.io",
