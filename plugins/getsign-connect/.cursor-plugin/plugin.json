@@ -1,0 +1,35 @@
+{
+  "name": "getsign-connect",
+  "displayName": "GetSign Connect",
+  "description": "Send documents for e-signature from Google Sheets, monday.com, HubSpot, Notion or Microsoft 365 Excel. Connect the app that lists your signers, add a PDF or Word document, confirm once, and GetSign sends it and writes the signing status and the signed PDF back.",
+  "version": "0.1.0",
+  "author": {
+    "name": "GetSign",
+    "email": "appsupport@jetpackwork.com"
+  },
+  "homepage": "https://github.com/Getsign-JP/getsign-connect-mcp-plugin/tree/main/plugins/getsign-connect",
+  "repository": "https://github.com/Getsign-JP/getsign-connect-mcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "getsign",
+    "e-signature",
+    "esignature",
+    "signature",
+    "contracts",
+    "documents",
+    "signing",
+    "google-sheets",
+    "monday.com",
+    "hubspot",
+    "notion",
+    "microsoft-365"
+  ],
+  "category": "productivity",
+  "logo": "assets/logo.png",
+  "skills": "./skills/",
+  "mcpServers": {
+    "getsign": {
+      "url": "https://mcp.getsign.io/mcp"
+    }
+  }
+}

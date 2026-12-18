@@ -1,0 +1,17 @@
+{
+  "name": "getsign-connect",
+  "owner": {
+    "name": "GetSign",
+    "email": "appsupport@jetpackwork.com"
+  },
+  "metadata": {
+    "description": "GetSign Connect: e-signatures from the app where your records live."
+  },
+  "plugins": [
+    {
+      "name": "getsign-connect",
+      "source": "plugins/getsign-connect",
+      "description": "Send documents for e-signature from Google Sheets, monday.com, HubSpot, Notion or Microsoft 365 Excel. Connect the app that lists your signers, add a PDF or Word document, confirm once, and GetSign sends it and writes the signing status and the signed PDF back."
+    }
+  ]
+}

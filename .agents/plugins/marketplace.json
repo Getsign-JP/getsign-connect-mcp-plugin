@@ -1,0 +1,20 @@
+{
+  "name": "getsign-connect",
+  "interface": {
+    "displayName": "GetSign Connect"
+  },
+  "plugins": [
+    {
+      "name": "getsign-connect",
+      "source": {
+        "source": "local",
+        "path": "./plugins/getsign-connect"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
