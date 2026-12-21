@@ -2,15 +2,7 @@
 
 Send documents for e-signature from Google Sheets, monday.com, HubSpot, Notion or Microsoft 365 Excel. Connect the app that lists your signers, add a PDF or Word document, confirm once, and GetSign sends it and writes the signing status and the signed PDF back.
 
-This plugin connects your assistant to GetSign (`https://mcp.getsign.io/mcp`) and adds seven skills:
-
-- `/getsign-connect:getsign-first-send`: get a first document signed, from connecting the app that lists your signers to one confirmation before anything is sent.
-- `/getsign-connect:getsign-template-setup`: add a PDF or Word document as a reusable template, find where signers sign, and set the signing order.
-- `/getsign-connect:getsign-create-workflow`: create a workflow step by step: name and type, data source, document, then the optional features.
-- `/getsign-connect:getsign-generate-document`: fill a document from your records with nobody signing.
-- `/getsign-connect:getsign-signing-link`: get a signing link to share yourself, with the security warning for documents that have two or more signers.
-- `/getsign-connect:getsign-workflow-details`: see which features are on or off, change a setting, and check what a workflow sent.
-- `/getsign-connect:getsign-automation-and-collection`: send automatically when a column changes, write the status and signed PDF back, and follow who has signed.
+This plugin connects your assistant to GetSign (`https://mcp.getsign.io/mcp`) and adds one skill, `/getsign-connect:getsign`. It covers connecting GetSign, a first send through Quick setup or Advanced setup, adding a document and finding where signers sign, signing links, generating documents, automation, writing the status and signed PDF back, and looking after what was sent.
 
 GetSign for monday.com boards is a different plugin: [Getsign-JP/getsign-monday-mcp-plugin](https://github.com/Getsign-JP/getsign-monday-mcp-plugin).
 
@@ -60,7 +52,7 @@ Add GetSign as an MCP server with the address `https://mcp.getsign.io/mcp`. In C
 }
 ```
 
-This gives the app GetSign's tools. The skills in this repository are plain folders under `plugins/getsign-connect/skills/`, for apps that load Agent Skills from a folder.
+This gives the app GetSign's tools. The skill in this repository is a plain folder, `plugins/getsign-connect/skills/getsign/`, for apps that load Agent Skills from a folder.
 
 ## Check that it works
 
@@ -68,17 +60,17 @@ Ask: "What am I connected to in GetSign?" You should get your GetSign organizati
 
 ## What to say
 
-| You want to | Say something like | Skill |
-|---|---|---|
-| Send a first document | "Send this NDA to Ram for signature" | `getsign-first-send` |
-| Keep a document to reuse | "Set up my consulting agreement as a template" | `getsign-template-setup` |
-| Create a saved setup | "Create a GetSign workflow" | `getsign-create-workflow` |
-| Fill a document nobody signs | "Generate the invoice for this row" | `getsign-generate-document` |
-| Share the signing link yourself | "Give me a signing link for the NDA" | `getsign-signing-link` |
-| See or change a setup | "Which features are on for this workflow?" | `getsign-workflow-details` |
-| Send automatically and follow up | "Send contracts when Status is Won", "Who hasn't signed yet?" | `getsign-automation-and-collection` |
+| You want to | Say something like |
+|---|---|
+| Send a first document | "Send this NDA to Ram for signature" |
+| Keep a document to reuse | "Set up my consulting agreement as a template" |
+| Create a saved setup | "Set up GetSign for my contracts" |
+| Fill a document nobody signs | "Generate the invoice for this row" |
+| Share the signing link yourself | "Give me a signing link for the NDA" |
+| See or change a setup | "Which features are on for this setup?" |
+| Send automatically and follow up | "Send contracts when Status is Won", "Who hasn't signed yet?" |
 
-You do not need to name a skill. The assistant picks the one that fits.
+You do not need to name the skill. The assistant uses it whenever you ask for something GetSign does.
 
 GetSign always shows one confirmation, with the recipients and what it will write to your sheet or board, before anything is sent. Nothing goes out until you say yes.
 
@@ -102,4 +94,4 @@ For anything else, write to appsupport@jetpackwork.com.
 
 ## Source
 
-The skills are written and tested in GetSign's own repository and copied here, so changes made here are overwritten by the next copy.
+The skill is written and tested in GetSign's own repository and copied here, so changes made here are overwritten by the next copy.
