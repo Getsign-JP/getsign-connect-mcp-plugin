@@ -1,0 +1,49 @@
+# Attaches one zip per skill to a release, for apps that take a skill as an upload
+# (ChatGPT: Skills > Add > Upload from your computer). Each zip holds a single top-level
+# folder, <skill>/SKILL.md, because ChatGPT and the OpenAI skills API take one skill per zip.
+#
+# Push a tag (v0.2.0) to create the release, or run it by hand with a tag that already
+# exists to rebuild that release's zips.
+
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to attach the skill zips to (e.g. v0.2.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  skill-zips:
+    name: Attach skill zips
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Zip each skill
+        run: |
+          mkdir dist
+          cd plugins/getsign-connect/skills
+          for skill in */; do
+            skill="${skill%/}"
+            # -X leaves out extra file attributes so the same files give the same zip.
+            zip -rqX "../../../dist/${skill}.zip" "${skill}"
+          done
+          ls -l ../../../dist
+
+      - name: Create the release if needed and attach the zips
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 \
+            || gh release create "$TAG" --verify-tag --title "$TAG" --generate-notes
+          gh release upload "$TAG" dist/*.zip --clobber
