@@ -48,6 +48,16 @@ codex plugin marketplace add Getsign-JP/getsign-connect-mcp-plugin
 codex plugin add getsign-connect@getsign-connect
 ```
 
+### ChatGPT
+
+ChatGPT takes the skills as uploads, one zip per skill, and the GetSign tools come from a connector. You need both.
+
+1. Add GetSign as a connector with the address `https://mcp.getsign.io/mcp`, and sign in to GetSign when ChatGPT asks. If your workspace limits connectors, an admin may need to allow it first.
+2. Download the skill zips you want from the [latest release](https://github.com/Getsign-JP/getsign-connect-mcp-plugin/releases/latest), for example `getsign-first-send.zip`. Leave them zipped.
+3. In ChatGPT, open **Plugins** in the sidebar, choose the **Skills** tab, then **Add** > **Upload from your computer**, and pick one zip. Repeat for each skill.
+
+ChatGPT scans each skill before you can use it. Skills are for ChatGPT Business, Enterprise and Edu workspaces, and an admin may need to turn on skill uploads. Skills added on the web do not appear in the desktop app: add them there too.
+
 ### Cursor and other apps
 
 Add GetSign as an MCP server with the address `https://mcp.getsign.io/mcp`. In Cursor that is an entry in `~/.cursor/mcp.json`:
